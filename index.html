@@ -98,18 +98,40 @@ const today=new Date();
 dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 function getBookings(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
 function saveBookings(data){localStorage.setItem(KEY,JSON.stringify(data))}
-form.addEventListener("submit",function(e){
-e.preventDefault();
-const data=Object.fromEntries(new FormData(form).entries());
-data.id=Date.now().toString();
-data.status="접수";
-data.created=new Date().toLocaleString("ko-KR");
-const bookings=getBookings();
-bookings.unshift(data);
-saveBookings(bookings);
-alert("예약 신청이 접수되었습니다. 담당자 확인 후 연락드리겠습니다.");
-form.reset();
-dateInput.min=new Date().toISOString().slice(0,10);
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwR8IxmCvEj13SgobD5dVKWh0Rk3zDsfzYxwlwgWB0P02221DTfMdAWlzoAel5lBHMeNQ/exec";
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  );
+
+  data.id = Date.now().toString();
+  data.status = "접수";
+  data.created = new Date().toLocaleString("ko-KR");
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(data)
+    });
+
+    const bookings = getBookings();
+    bookings.unshift(data);
+    saveBookings(bookings);
+
+    alert("예약 신청이 접수되었습니다. 담당자 확인 후 연락드리겠습니다.");
+
+    form.reset();
+
+  } catch (error) {
+    alert("예약 전송에 실패했습니다. 다시 시도해주세요.");
+  }
 });
 document.getElementById("adminToggle").addEventListener("click",function(){
 panel.classList.toggle("hidden");
