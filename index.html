@@ -98,7 +98,7 @@ const today=new Date();
 dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 function getBookings(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
 function saveBookings(data){localStorage.setItem(KEY,JSON.stringify(data))}
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwR8IxmCvEj13SgobD5dVKWh0Rk3zDsfzYxwlwgWB0P02221DTfMdAWlzoAel5lBHMeNQ/exec";
+const SCRIPT_URL = https://script.google.com/macros/s/AKfycbzx05cRoureFdF7fjejJTI1qStKyWJrkqUpnIRSDJ1MzrHuIS-vtKau8FWav0XyWdBjmg/exec
 
 form.addEventListener("submit", async function(e) {
   e.preventDefault();
