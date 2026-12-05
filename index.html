@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251d">
+<title>오일메이트 | 출장 엔진오일 교체</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f5;color:#18251e;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+header{background:#10251d;color:white;padding:24px 20px 34px}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:850px;margin:auto}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#a8d6a9}
+nav button{background:none;border:1px solid #718278;color:white;padding:9px 13px;border-radius:9px}
+.hero{max-width:850px;margin:40px auto 0}
+.tag{color:#a8d6a9;font-size:13px;font-weight:bold}
+h1{font-size:34px;line-height:1.4;margin:13px 0}
+.hero p{color:#d0ddd4;line-height:1.7}
+.primary{background:#a8d6a9;color:#10251d;border:0;border-radius:12px;padding:15px 22px;font-size:16px;font-weight:bold;cursor:pointer}
+main{max-width:850px;margin:auto;padding:22px 16px 60px}
+.section-title{font-size:23px;margin:28px 0 15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:white;border:1px solid #e5eae5;border-radius:15px;padding:17px 12px}
+.card b{display:block;margin:8px 0}
+.card small{color:#69766e;line-height:1.5}
+.panel{background:white;border:1px solid #e5eae5;border-radius:17px;padding:20px;margin-top:16px}
+label{display:block;font-size:14px;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #dce3dc;border-radius:10px;background:#fff;font-size:16px;color:#18251e}
+textarea{min-height:85px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{width:100%;margin-top:20px}
+.note{font-size:12px;color:#748078;line-height:1.6}
+footer{text-align:center;color:#718078;font-size:12px;padding:25px}
+.hidden{display:none}
+.booking{background:#f5f8f5;padding:14px;border-radius:12px;margin:12px 0;font-size:14px;line-height:1.8}
+.admin{background:#10251d;color:white}
+.admin input{margin-top:10px}
+.status{color:#287c43;font-weight:bold}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}h1{font-size:29px}.hero{margin-top:30px}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo">OIL<span>MATE</span></div>
+<button onclick="showAdmin()">관리자</button>
+</nav>
+<div class="hero">
+<div class="tag">SUWON · YONGIN · HWASEONG</div>
+<h1>엔진오일 교체,<br>이제 원하는 장소에서.</h1>
+<p>고객님이 계신 곳으로 찾아가는<br>출장 엔진오일 교체 서비스, 오일메이트입니다.</p>
+<button class="primary" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">출장 예약하기 →</button>
+</div>
+</header>
+
+<main id="home">
+<h2 class="section-title">오일메이트 서비스</h2>
+<div class="cards">
+<div class="card"><div>🚗</div><b>방문 교체</b><small>고객님이 지정한 장소로 방문하는 출장 서비스</small></div>
+<div class="card"><div>🛢️</div><b>맞춤 견적</b><small>차량에 맞는 오일과 필터를 확인하고 견적 안내</small></div>
+<div class="card"><div>📋</div><b>정비 이력</b><small>작업 내역과 교체 정보를 체계적으로 관리</small></div>
+</div>
+
+<h2 class="section-title" id="booking">출장 예약 신청</h2>
+<div class="panel">
+<p class="note">아래 정보를 입력하면 예약 요청이 접수됩니다. 최종 방문 일정과 금액은 확인 후 안내합니다.</p>
+<form id="bookingForm">
+<div class="grid">
+<div>
+<label>고객 이름 *</label>
+<input name="name" placeholder="이름 입력" required>
+</div>
+<div>
+<label>연락처 *</label>
+<input name="phone" type="tel" placeholder="010-0000-0000" required>
+</div>
+</div>
+<label>서비스 지역 *</label>
+<select name="region" required>
+<option value="">지역 선택</option>
+<option>수원</option><option>용인</option><option>화성</option>
+</select>
+<label>방문 주소 *</label>
+<input name="address" placeholder="예: 수원시 영통구 ○○동" required>
+<div class="grid">
+<div>
+<label>차량 제조사 *</label>
+<select name="brand" required>
+<option value="">선택</option>
+<option>현대</option><option>기아</option><option>제네시스</option>
+<option>쌍용/KGM</option><option>쉐보레</option><option>르노</option><option>수입차</option>
+</select>
+</div>
+<div>
+<label>차량 모델 *</label>
+<input name="model" placeholder="예: 쏘렌토 MQ4" required>
+</div>
+</div>
+<div class="grid">
+<div>
+<label>연식</label>
+<input name="year" placeholder="예: 2022">
+</div>
+<div>
+<label>엔진 종류</label>
+<input name="engine" placeholder="예: 2.2 디젤">
+</div>
+</div>
+<label>희망 방문 날짜 *</label>
+<input name="date" type="date" required>
+<label>희망 시간 *</label>
+<select name="time" required>
+<option value="">시간 선택</option>
+<option>09:00~11:00</option>
+<option>11:00~13:00</option>
+<option>13:00~15:00</option>
+<option>15:00~17:00</option>
+<option>17:00~19:00</option>
+</select>
+<label>요청 사항</label>
+<textarea name="memo" placeholder="원하는 엔진오일 규격이나 기타 요청사항"></textarea>
+<button class="primary full" type="submit">예약 요청하기</button>
+</form>
+<div id="result" class="hidden booking"></div>
+</div>
+
+<h2 class="section-title">서비스 이용 안내</h2>
+<div class="panel">
+<b>예약 진행 순서</b>
+<p>① 예약 신청 → ② 차량 확인 → ③ 견적 안내 → ④ 고객 승인 → ⑤ 방문 작업</p>
+<p class="note">차량 및 작업 환경에 따라 서비스 가능 여부가 달라질 수 있습니다. 예약 신청만으로 방문이 확정되는 것은 아닙니다.</p>
+</div>
+</main>
+
+<main id="adminPage" class="hidden">
+<button onclick="showHome()" class="primary">← 고객 화면</button>
+<h2 class="section-title">오일메이트 관리자</h2>
+<div class="panel">
+<b>예약 관리</b>
+<p class="note">현재 기기에 저장된 테스트 예약 목록입니다.</p>
+<div id="bookingList"></div>
+<button class="primary" onclick="showBookings()">새로고침</button>
+</div>
+</main>
+
+<footer>OILMATE · 수원 · 용인 · 화성<br>출장 엔진오일 교체 서비스</footer>
+
+<script>
+const KEY="oilmate_demo_bookings";
+const form=document.getElementById("bookingForm");
+const result=document.getElementById("result");
+
+form.querySelector('[name="date"]').min=new Date().toLocaleDateString("en-CA");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+const data=Object.fromEntries(new FormData(form).entries());
+data.id=Date.now();
+data.status="예약 요청";
+let list=JSON.parse(localStorage.getItem(KEY)||"[]");
+list.unshift(data);
+localStorage.setItem(KEY,JSON.stringify(list));
+result.classList.remove("hidden");
+result.innerHTML="<b>예약 요청이 접수되었습니다.</b><br>예약번호: "+data.id+"<br>현재는 시범 화면입니다. 실제 사업자에게 전달되지는 않습니다.";
+form.reset();
+});
+
+function showAdmin(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("adminPage").classList.remove("hidden");
+showBookings();
+window.scrollTo(0,0);
+}
+function showHome(){
+document.getElementById("adminPage").classList.add("hidden");
+document.getElementById("home").classList.remove("hidden");
+window.scrollTo(0,0);
+}
+function showBookings(){
+const list=JSON.parse(localStorage.getItem(KEY)||"[]");
+const target=document.getElementById("bookingList");
+if(!list.length){
+target.innerHTML="<p>아직 예약이 없습니다.</p>";
+return;
+}
+target.innerHTML=list.map(b=>`
+<div class="booking">
+<b>${escapeHTML(b.name)} · ${escapeHTML(b.model)}</b><br>
+연락처: ${escapeHTML(b.phone)}<br>
+지역: ${escapeHTML(b.region)}<br>
+주소: ${escapeHTML(b.address)}<br>
+희망일: ${escapeHTML(b.date)} ${escapeHTML(b.time)}<br>
+차량: ${escapeHTML(b.brand)} ${escapeHTML(b.engine)}<br>
+요청: ${escapeHTML(b.memo||"-")}<br>
+<span class="status">${escapeHTML(b.status)}</span>
+</div>`).join("");
+}
+function escapeHTML(s){
+return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+</script>
+</body>
+</html>
